@@ -1,0 +1,13 @@
+obj/
+Driver/appstorflt/obj/
+*.pdb
+*.user
+*.bak
+*.exp
+*.lib
+*.ilk
+backups/
+real.bin
+profile.bin
+Spoofer.exe
+tester.exe
