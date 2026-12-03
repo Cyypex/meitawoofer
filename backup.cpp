@@ -7,6 +7,7 @@
 #include <ctime>
 #include <codecvt>
 #include <locale>
+#include "kmbridge.h"
 
 struct RegSpec { HKEY root; std::wstring sub; std::wstring name; };
 
@@ -200,5 +201,12 @@ void RunRestore(LogFn log) {
         }
         p = end + 1;
     }
+    // Driver state (disk serial, SMBIOS table) is not in the JSON. Clear it
+    // here or "revert" leaves the machine half-spoofed.
+    DWORD drc = KmRestore();
+    if (drc == 0) log(L"[+] Driver state restored (disk serial + SMBIOS)");
+    else if (drc != ERROR_FILE_NOT_FOUND)
+        log(L"[~] Driver restore returned " + std::to_wstring(drc));
+
     log(L"[+] Restored " + std::to_wstring(restored) + L" values from backup");
 }

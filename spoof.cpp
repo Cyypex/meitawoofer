@@ -237,6 +237,12 @@ static void SpoofBios(LogFn log) {
     WriteRegSz(HKEY_LOCAL_MACHINE, k, L"BaseBoardProduct",  prof.board);
     WriteRegSz(HKEY_LOCAL_MACHINE, k, L"SystemFamily", L"Family " + WRandSerial(3));
     WriteRegSz(HKEY_LOCAL_MACHINE, k, L"SystemSKU", WRandSerial(8));
+    {
+        DWORD strRc = KmPushSmbiosStrings(WtoA(prof.biosVendor), WtoA(oem), WtoA(prof.product));
+        if (strRc == 0) log(L"[+] KM driver: BIOS vendor / product pushed to SMBIOS");
+        else if (strRc != ERROR_FILE_NOT_FOUND)
+            log(L"[~] KM SMBIOS strings push: win32 err " + std::to_wstring(strRc));
+    }
     log(L"[+] BIOS/Baseboard rotated -> " + std::wstring(oem));
 }
 

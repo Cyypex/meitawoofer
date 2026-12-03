@@ -16,3 +16,5 @@ KmStatus KmProbe();
 // of a silent bool false.
 DWORD KmPushDiskSerial(const std::string& serial);
 DWORD KmPushSmbios(const std::string& sysSerial, const std::string& boardSerial, const std::string& uuid);
+DWORD KmPushSmbiosStrings(const std::string& biosVendor, const std::string& sysVendor, const std::string& sysProduct);
+DWORD KmRestore();

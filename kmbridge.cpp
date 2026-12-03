@@ -49,3 +49,27 @@ DWORD KmPushSmbios(const std::string& sysSerial, const std::string& boardSerial,
     CloseHandle(h);
     return err;
 }
+
+DWORD KmPushSmbiosStrings(const std::string& biosVendor, const std::string& sysVendor, const std::string& sysProduct) {
+    HANDLE h = OpenDrv();
+    if (h == INVALID_HANDLE_VALUE) return GetLastError();
+    APPSTORFLT_SMBIOS_STRINGS p{};
+    strncpy_s(p.BiosVendor,    biosVendor.c_str(), sizeof(p.BiosVendor)    - 1);
+    strncpy_s(p.SystemVendor,  sysVendor.c_str(),  sizeof(p.SystemVendor)  - 1);
+    strncpy_s(p.SystemProduct, sysProduct.c_str(), sizeof(p.SystemProduct) - 1);
+    DWORD got = 0;
+    BOOL ok = DeviceIoControl(h, IOCTL_APPSTORFLT_SET_SMBIOS_STRINGS, &p, sizeof(p), nullptr, 0, &got, nullptr);
+    DWORD err = ok ? 0 : GetLastError();
+    CloseHandle(h);
+    return err;
+}
+
+DWORD KmRestore() {
+    HANDLE h = OpenDrv();
+    if (h == INVALID_HANDLE_VALUE) return GetLastError();
+    DWORD got = 0;
+    BOOL ok = DeviceIoControl(h, IOCTL_APPSTORFLT_RESTORE, nullptr, 0, nullptr, 0, &got, nullptr);
+    DWORD err = ok ? 0 : GetLastError();
+    CloseHandle(h);
+    return err;
+}
